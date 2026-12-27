@@ -13,7 +13,12 @@
     { id: 'mineral', label: 'МІНЕРАЛ' },
     { id: 'abyssal', label: 'БЕЗОДНЯ' },
     { id: 'cobalt', label: 'КОБАЛЬТ' },
-    { id: 'original', label: 'ОРИГІНАЛ' }
+    { id: 'original', label: 'ОРИГІНАЛ' },
+    { id: 'tactical', label: 'ТАКТИК' },
+    { id: 'amber', label: 'БУРШТИН' },
+    { id: 'copper', label: 'МІДЬ' },
+    { id: 'ember', label: 'ЖАР' },
+    { id: 'forest', label: 'ЛІС' }
   ];
 
   const params = new URLSearchParams(window.location.search);

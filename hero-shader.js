@@ -33,6 +33,41 @@
       [0.353, 0.353, 0.353], // #5a5a5a
       [0.600, 0.600, 0.600], // #999999
       [1.000, 1.000, 1.000]  // #ffffff
+    ],
+    tactical: [
+      [0.039, 0.051, 0.063], // #0a0d10
+      [0.310, 0.369, 0.427], // #4f5e6d
+      [0.400, 0.369, 0.145], // #665e25
+      [0.475, 0.173, 0.141], // #792c24
+      [0.651, 0.690, 0.573]  // #a6b092
+    ],
+    amber: [
+      [0.012, 0.012, 0.000], // #030300
+      [0.859, 0.514, 0.000], // #db8300
+      [0.918, 0.627, 0.004], // #eaa001
+      [0.976, 0.780, 0.000], // #f9c700
+      [1.000, 0.882, 0.114]  // #ffe11d
+    ],
+    copper: [
+      [0.122, 0.196, 0.235], // #1f323c
+      [0.188, 0.173, 0.137], // #302c23
+      [0.647, 0.333, 0.008], // #a55502
+      [0.537, 0.651, 0.667], // #89a6aa
+      [0.973, 0.973, 0.973]  // #f8f8f8
+    ],
+    ember: [
+      [0.161, 0.020, 0.008], // #290502
+      [0.482, 0.557, 0.122], // #7b8e1f
+      [0.894, 0.475, 0.004], // #e47901
+      [0.988, 0.671, 0.004], // #fcab01
+      [0.996, 0.796, 0.004]  // #fecb01
+    ],
+    forest: [
+      [0.071, 0.078, 0.094], // #121418
+      [0.220, 0.388, 0.141], // #386324
+      [0.439, 0.714, 0.310], // #70b64f
+      [0.667, 0.424, 0.329], // #aa6c54
+      [0.886, 0.976, 0.804]  // #e2f9cd
     ]
   };
 
@@ -94,21 +129,22 @@ void main() {
                 fbm(p + 3.5 * q + vec2(8.3, 2.8) - t * 0.4));
   float f = fbm(p + 3.0 * r);
 
-  vec3 col = mix(u_c0, u_c1, 0.85 * smoothstep(0.15, 0.58, f));
-  col = mix(col, u_c2, 0.68 * smoothstep(0.35, 0.85, length(q)) * smoothstep(0.30, 0.80, f));
-  col = mix(col, u_c3, 0.30 * smoothstep(0.55, 0.90, r.x) * smoothstep(0.42, 0.74, f));
-  col = mix(col, u_c4, 0.15 * smoothstep(0.64, 0.94, f * (0.6 + 0.6 * r.y)));
+  vec3 col = mix(u_c0, u_c1, 0.62 * smoothstep(0.15, 0.58, f));
+  col = mix(col, u_c2, 0.45 * smoothstep(0.35, 0.85, length(q)) * smoothstep(0.30, 0.80, f));
+  col = mix(col, u_c3, 0.18 * smoothstep(0.55, 0.90, r.x) * smoothstep(0.42, 0.74, f));
+  col = mix(col, u_c4, 0.08 * smoothstep(0.64, 0.94, f * (0.6 + 0.6 * r.y)));
 
   // Subtle topographic iso-lines
   float k = f * 32.0 + t * 1.5;
   float iso = abs(fract(k) - 0.5);
   float line = 2.0 - smoothstep(0.0, 2.0 * fwidth(k), iso);
-  col += line * 0.07 * mix(u_c2, u_c4, 0.5) * smoothstep(0.45, 0.75, f);
+  col += line * 0.04 * mix(u_c2, u_c4, 0.5) * smoothstep(0.45, 0.75, f);
 
-  // Vignette & seamless bottom fade
+  // Darken overall intensity toward base canvas & apply vignette
+  col = mix(u_c0, col, 0.68);
   vec2 v = uv01 - 0.5;
-  col *= 1.0 - 0.50 * dot(v, v);
-  float bottomFade = smoothstep(0.0, 0.22, uv01.y);
+  col *= 1.0 - 0.58 * dot(v, v);
+  float bottomFade = smoothstep(0.0, 0.25, uv01.y);
   col = mix(u_c0, col, bottomFade);
 
   // Dither to prevent 8-bit banding

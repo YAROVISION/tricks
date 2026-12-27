@@ -74,6 +74,91 @@
   --color-stats-bg: rgba(14, 14, 14, 0.85);
 }
 
+[data-theme="tactical"] {
+  /* Colors — Tactical Rust, Olive & Slate (#0a0d10, #4f5e6d, #665e25, #792c24, #a6b092) */
+  --color-obsidian: #0a0d10;
+  --color-surface-1: #12171c;
+  --color-surface-2: #1b2229;
+  --color-surface-3: #26303a;
+  --color-card-bg: #12171c;
+  --color-card-bg-hover: #1b2229;
+  --color-ash: #4f5e6d;
+  --color-ash-subtle: #665e25;
+  --color-ghost-white: #a6b092;
+  --color-muted-text: #8c99a6;
+  --color-accent: #792c24;
+  --color-overlay-bg: rgba(10, 13, 16, 0.92);
+  --color-stats-bg: rgba(18, 23, 28, 0.85);
+}
+
+[data-theme="amber"] {
+  /* Colors — Solar Amber & Obsidian (#030300, #db8300, #eaa001, #f9c700, #ffe11d) */
+  --color-obsidian: #030300;
+  --color-surface-1: #0e0b02;
+  --color-surface-2: #191303;
+  --color-surface-3: #261d05;
+  --color-card-bg: #0e0b02;
+  --color-card-bg-hover: #191303;
+  --color-ash: #db8300;
+  --color-ash-subtle: #db8300;
+  --color-ghost-white: #ffe11d;
+  --color-muted-text: #eaa001;
+  --color-accent: #f9c700;
+  --color-overlay-bg: rgba(3, 3, 0, 0.92);
+  --color-stats-bg: rgba(14, 11, 2, 0.85);
+}
+
+[data-theme="copper"] {
+  /* Colors — Petrol, Umber & Copper (#1f323c, #302c23, #a55502, #89a6aa, #f8f8f8) */
+  --color-obsidian: #1f323c;
+  --color-surface-1: #302c23;
+  --color-surface-2: #3b362b;
+  --color-surface-3: #474134;
+  --color-card-bg: #302c23;
+  --color-card-bg-hover: #3b362b;
+  --color-ash: #89a6aa;
+  --color-ash-subtle: #302c23;
+  --color-ghost-white: #f8f8f8;
+  --color-muted-text: #89a6aa;
+  --color-accent: #a55502;
+  --color-overlay-bg: rgba(31, 50, 60, 0.92);
+  --color-stats-bg: rgba(48, 44, 35, 0.88);
+}
+
+[data-theme="ember"] {
+  /* Colors — Mahogany, Olive & Saffron (#290502, #7b8e1f, #e47901, #fcab01, #fecb01) */
+  --color-obsidian: #290502;
+  --color-surface-1: #360804;
+  --color-surface-2: #460c06;
+  --color-surface-3: #571109;
+  --color-card-bg: #360804;
+  --color-card-bg-hover: #460c06;
+  --color-ash: #7b8e1f;
+  --color-ash-subtle: #7b8e1f;
+  --color-ghost-white: #fecb01;
+  --color-muted-text: #fcab01;
+  --color-accent: #e47901;
+  --color-overlay-bg: rgba(41, 5, 2, 0.92);
+  --color-stats-bg: rgba(54, 8, 4, 0.88);
+}
+
+[data-theme="forest"] {
+  /* Colors — Slate, Botanical Green & Terracotta (#121418, #386324, #70b64f, #aa6c54, #e2f9cd) */
+  --color-obsidian: #121418;
+  --color-surface-1: #191c22;
+  --color-surface-2: #22262e;
+  --color-surface-3: #2c313b;
+  --color-card-bg: #191c22;
+  --color-card-bg-hover: #22262e;
+  --color-ash: #386324;
+  --color-ash-subtle: #386324;
+  --color-ghost-white: #e2f9cd;
+  --color-muted-text: #aa6c54;
+  --color-accent: #70b64f;
+  --color-overlay-bg: rgba(18, 20, 24, 0.92);
+  --color-stats-bg: rgba(25, 28, 34, 0.88);
+}
+
 :root {
 
   /* Typography — Font Families */
