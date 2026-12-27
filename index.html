@@ -7,10 +7,10 @@
   <meta name="description" content="Енциклопедія та інтерактивний гід по 100 найпопулярніших маніпулятивних трюках у спілкуванні людей. Базовано на книзі Петра Ліонова. Психологічні прийоми, приклади та методи захисту.">
   <meta name="keywords" content="маніпуляції, психологія спілкування, 100 трюків, переговори, захист від маніпуляцій, мова тіла, стратагеми, Петро Ліонов">
   
-  <!-- Google Fonts: Inter at weight 400 (PolySans Substitute per DESIGN.md) -->
+  <!-- Google Fonts: Oswald (display) + JetBrains Mono (body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -34,11 +34,16 @@
       </div>
 
       <div class="header-actions">
+        <button id="btn-theme-toggle" class="btn btn-ghost btn-theme-toggle" title="Перемкнути кольорову тему" aria-label="Перемкнути кольорову тему">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="btn-text-full" id="theme-label-full">ТЕМА: МІНЕРАЛ</span>
+          <span class="btn-text-short" id="theme-label-short">ТЕМА</span>
+        </button>
         <button id="btn-random-trainer" class="btn btn-ghost" title="Випадковий трюк для тренування">
           <span class="btn-text-full">ТРЕНУВАННЯ ДНЯ</span>
           <span class="btn-text-short">ТРЕНУВАННЯ</span>
         </button>
-        <a href="tricks_100.md" target="_blank" class="btn btn-ghost" title="Відкрити повний конспект Markdown">
+        <a href="viewer.html?file=tricks_100.md" class="btn btn-ghost" title="Відкрити стилізований конспект Markdown">
           <span class="btn-text-full">КОНСПЕКТ (.MD)</span>
           <span class="btn-text-short">КОНСПЕКТ</span>
         </a>
@@ -48,18 +53,19 @@
 
   <!-- Main Content -->
   <main>
-    <!-- Hero Section with Concentric Arc Linework -->
+    <!-- Hero Section with WebGL2 Shader Flow & Concentric Arc Linework -->
     <section class="hero-section" id="hero">
+      <canvas id="hero-shader" class="hero-shader-bg" aria-hidden="true"></canvas>
       <!-- Faint concentric arc linework per DESIGN.md -->
       <div class="hero-linework-bg" aria-hidden="true">
         <svg viewBox="0 0 1440 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-          <circle cx="720" cy="180" r="160" stroke="#5a5a5a" stroke-width="1" stroke-dasharray="2 4"/>
-          <circle cx="720" cy="180" r="280" stroke="#5a5a5a" stroke-width="1" stroke-opacity="0.7"/>
-          <circle cx="720" cy="180" r="420" stroke="#5a5a5a" stroke-width="1" stroke-dasharray="3 6" stroke-opacity="0.5"/>
-          <circle cx="720" cy="180" r="580" stroke="#5a5a5a" stroke-width="1" stroke-opacity="0.35"/>
-          <circle cx="720" cy="180" r="760" stroke="#5a5a5a" stroke-width="1" stroke-dasharray="4 8" stroke-opacity="0.2"/>
-          <line x1="720" y1="0" x2="720" y2="700" stroke="#5a5a5a" stroke-width="1" stroke-opacity="0.2"/>
-          <line x1="0" y1="180" x2="1440" y2="180" stroke="#5a5a5a" stroke-width="1" stroke-opacity="0.2"/>
+          <circle cx="720" cy="180" r="160" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+          <circle cx="720" cy="180" r="280" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+          <circle cx="720" cy="180" r="420" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6" stroke-opacity="0.5"/>
+          <circle cx="720" cy="180" r="580" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
+          <circle cx="720" cy="180" r="760" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8" stroke-opacity="0.2"/>
+          <line x1="720" y1="0" x2="720" y2="700" stroke="currentColor" stroke-width="1" stroke-opacity="0.2"/>
+          <line x1="0" y1="180" x2="1440" y2="180" stroke="currentColor" stroke-width="1" stroke-opacity="0.2"/>
         </svg>
       </div>
 
@@ -114,7 +120,7 @@
               placeholder="ПОШУК: НАЗВА, ФРАЗА, ТЕГ (БЛЕФ, ПОГЛЯД, ПРОВИНА, СТРАХ)..."
               autocomplete="off"
             >
-            <button id="search-clear" class="search-clear" title="Очистити пошук">✕</button>
+            <button id="search-clear" class="search-clear" title="Очистити пошук" aria-label="Очистити пошук">✕</button>
           </div>
         </div>
 
@@ -168,14 +174,14 @@
   </main>
 
   <!-- Hairline Section Divider -->
-  <div class="container">
-    <hr class="hairline-divider" style="margin-top: var(--spacing-54);">
+  <div class="container footer-divider-wrap">
+    <hr class="hairline-divider">
   </div>
 
   <!-- Detail Modal -->
-  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-container">
-      <button id="modal-close-btn" class="modal-close-btn" title="Закрити вікно">✕</button>
+      <button id="modal-close-btn" class="modal-close-btn" title="Закрити вікно" aria-label="Закрити вікно">✕</button>
 
       <div class="modal-header">
         <div class="modal-meta">
@@ -213,16 +219,16 @@
   </div>
 
   <!-- Trainer Modal -->
-  <div id="trainer-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="trainer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="trainer-modal-title">
     <div class="modal-container">
-      <button id="trainer-close-btn" class="modal-close-btn" title="Закрити вікно">✕</button>
+      <button id="trainer-close-btn" class="modal-close-btn" title="Закрити вікно" aria-label="Закрити вікно">✕</button>
 
       <div class="modal-header">
         <div class="modal-meta">
           <span class="ghost-pill-static">ТРЕНАЖЕР МАНІПУЛЯЦІЙ</span>
           <span id="trainer-category" class="ghost-pill-static">КАТЕГОРІЯ</span>
         </div>
-        <h2 class="modal-title">Як би ви відреагували на цю атаку?</h2>
+        <h2 id="trainer-modal-title" class="modal-title">Як би ви відреагували на цю атаку?</h2>
       </div>
 
       <div class="modal-section">
@@ -233,7 +239,7 @@
       </div>
 
       <div class="modal-section">
-        <p class="modal-text" style="color: var(--color-ash);">
+        <p class="modal-text modal-hint">
           Подумайте, який прийом тут використовується і як відповісти з позиції сили та спокою, перш ніж відкрити розбір.
         </p>
       </div>
@@ -241,7 +247,7 @@
       <div id="trainer-answer-section" style="display: none;">
         <div class="modal-section">
           <h3 class="modal-section-title" id="trainer-trick-name">Назва трюку</h3>
-          <p id="trainer-description" class="modal-text" style="margin-bottom: var(--spacing-14);"></p>
+          <p id="trainer-description" class="modal-text modal-description-spaced"></p>
           <div id="trainer-defense" class="modal-defense-box"></div>
         </div>
       </div>
@@ -270,8 +276,8 @@
         <div class="footer-col">
           <h4 class="footer-col-title">МАТЕРІАЛИ</h4>
           <ul class="footer-links">
-            <li><a href="base/100_samykh_populiarnykh_triukov_v_obshchienii.md" target="_blank">Повний текст книги (.md)</a></li>
-            <li><a href="tricks_100.md" target="_blank">Каталог 100 трюків (.md)</a></li>
+            <li><a href="viewer.html?file=base/100_samykh_populiarnykh_triukov_v_obshchienii.md">Повний текст книги (.md)</a></li>
+            <li><a href="viewer.html?file=tricks_100.md">Каталог 100 трюків (.md)</a></li>
             <li><a href="#hero">Початок каталогу</a></li>
           </ul>
         </div>
@@ -294,6 +300,7 @@
 
   <!-- Scripts -->
   <script src="data/tricks.js"></script>
+  <script src="hero-shader.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

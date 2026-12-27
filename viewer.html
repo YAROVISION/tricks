@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект (.MD) | 100 Трюків Маніпуляцій</title>
+  <meta name="description" content="Стилізований переглядач Markdown-конспекту та книги про 100 трюків маніпуляцій у спілкуванні.">
+
+  <!-- Google Fonts: Oswald (display) + JetBrains Mono (body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrapper">
+        <a href="index.html" class="brand-link">
+          <span class="brand-title">
+            <span class="brand-full">← ДО КАТАЛОГУ</span>
+            <span class="brand-short">← НАЗАД</span>
+          </span>
+          <span class="brand-badge">MD READER</span>
+        </a>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-theme-toggle" class="btn btn-ghost btn-theme-toggle" title="Перемкнути кольорову тему" aria-label="Перемкнути кольорову тему">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="btn-text-full" id="theme-label-full">ТЕМА: МІНЕРАЛ</span>
+          <span class="btn-text-short" id="theme-label-short">ТЕМА</span>
+        </button>
+        <a id="btn-raw-md" href="tricks_100.md" target="_blank" class="btn btn-ghost" title="Відкрити вихідний Markdown файл">
+          <span class="btn-text-full">RAW .MD</span>
+          <span class="btn-text-short">RAW</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container md-viewer-layout">
+    <aside class="md-toc-sidebar" aria-label="Зміст документа">
+      <div class="md-toc-box">
+        <div class="md-toc-title">ЗМІСТ</div>
+        <nav id="md-toc" class="md-toc-list"></nav>
+      </div>
+    </aside>
+
+    <article id="md-content" class="md-article">
+      <div class="md-loading">Завантаження конспекту...</div>
+    </article>
+
+    <button id="btn-back-to-top" class="back-to-top-btn" title="Повернутися нагору" aria-label="Повернутися нагору">
+      ↑
+    </button>
+  </main>
+
+  <script src="data/tricks.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

@@ -6,6 +6,14 @@
 (function () {
   'use strict';
 
+  // --- Theme Definitions ---
+  const THEMES = [
+    { id: 'mineral', label: 'МІНЕРАЛ' },
+    { id: 'abyssal', label: 'БЕЗОДНЯ' },
+    { id: 'cobalt', label: 'КОБАЛЬТ' },
+    { id: 'original', label: 'ОРИГІНАЛ' }
+  ];
+
   // --- State Management ---
   const state = {
     tricks: (typeof TRICKS_DATA !== 'undefined') ? TRICKS_DATA : [],
@@ -15,11 +23,14 @@
     showFavoritesOnly: false,
     favorites: new Set(),
     activeTrickId: null,
-    currentTrainerTrick: null
+    currentTrainerTrick: null,
+    themeIndex: 0
   };
 
   // --- DOM Elements ---
   const elements = {
+    btnThemeToggle: document.getElementById('btn-theme-toggle'),
+    themeLabelFull: document.getElementById('theme-label-full'),
     grid: document.getElementById('tricks-grid'),
     searchInput: document.getElementById('search-input'),
     searchClear: document.getElementById('search-clear'),
@@ -61,10 +72,44 @@
 
   // --- Initialize Application ---
   function init() {
+    loadThemeFromStorage();
     loadFavoritesFromStorage();
     bindEvents();
     render();
     updateFavoriteCountBadge();
+  }
+
+  // --- Theme Helpers ---
+  function loadThemeFromStorage() {
+    try {
+      const saved = localStorage.getItem('manipulation_tricks_theme');
+      const idx = THEMES.findIndex(t => t.id === saved);
+      applyTheme(idx >= 0 ? idx : 0, false);
+    } catch (e) {
+      applyTheme(0, false);
+    }
+  }
+
+  function applyTheme(index, save = true) {
+    state.themeIndex = index % THEMES.length;
+    const theme = THEMES[state.themeIndex];
+    document.documentElement.dataset.theme = theme.id;
+
+    if (elements.themeLabelFull) {
+      elements.themeLabelFull.textContent = `ТЕМА: ${theme.label}`;
+    }
+
+    if (save) {
+      try {
+        localStorage.setItem('manipulation_tricks_theme', theme.id);
+      } catch (e) {
+        console.warn('Could not save theme:', e);
+      }
+    }
+
+    window.dispatchEvent(new CustomEvent('themechange', {
+      detail: { theme: theme.id }
+    }));
   }
 
   // --- LocalStorage Helpers ---
@@ -97,6 +142,13 @@
 
   // --- Event Bindings ---
   function bindEvents() {
+    // Theme toggle
+    if (elements.btnThemeToggle) {
+      elements.btnThemeToggle.addEventListener('click', () => {
+        applyTheme((state.themeIndex + 1) % THEMES.length);
+      });
+    }
+
     // Search input
     elements.searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value.trim().toLowerCase();
@@ -209,6 +261,25 @@
         closeTrainerModal();
       }
     });
+
+    // Click or keyboard activation anywhere on a trick card opens detail modal
+    elements.grid.addEventListener('click', (e) => {
+      if (e.target.closest('.favorite-btn')) return;
+      const card = e.target.closest('.trick-card');
+      if (card && card.dataset.id) {
+        window.openDetail(Number(card.dataset.id));
+      }
+    });
+
+    elements.grid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('.favorite-btn')) return;
+      const card = e.target.closest('.trick-card');
+      if (card && card.dataset.id) {
+        e.preventDefault();
+        window.openDetail(Number(card.dataset.id));
+      }
+    });
   }
 
   // --- Filter Logic ---
@@ -273,7 +344,7 @@
       const levelClass = getLevelBadgeClass(trick.level_color);
 
       return `
-        <article class="trick-card" data-id="${trick.id}">
+        <article class="trick-card" data-id="${trick.id}" data-category="${escapeHtml(trick.category)}" tabindex="0" role="button" aria-label="Відкрити трюк #${trick.number}: ${escapeHtml(trick.title)}">
           <div>
             <div class="card-header">
               <div class="badge-group">
@@ -282,6 +353,7 @@
               </div>
               <button class="favorite-btn ${isFav ? 'favorited' : ''}" 
                       title="${isFav ? 'Видалити з вибраного' : 'Додати до вибраного'}" 
+                      aria-label="${isFav ? 'Видалити з вибраного' : 'Додати до вибраного'}"
                       onclick="window.toggleCardFav(event, ${trick.id})">
                 <svg viewBox="0 0 24 24">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
@@ -302,9 +374,7 @@
             <div class="card-tags">
               ${(trick.tags || []).slice(0, 3).map(tag => `<span class="tag-badge">#${escapeHtml(tag)}</span>`).join('')}
             </div>
-            <button class="btn-card-detail" onclick="window.openDetail(${trick.id})">
-              <span>ЗАХИСТ</span> →
-            </button>
+            <span class="card-detail-hint" aria-hidden="true">ЗАХИСТ →</span>
           </div>
         </article>
       `;
