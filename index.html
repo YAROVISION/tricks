@@ -6,233 +6,474 @@
   <title>100 Трюків Маніпуляцій у Спілкуванні | Психологічний Захист</title>
   <meta name="description" content="Енциклопедія та інтерактивний гід по 100 найпопулярніших маніпулятивних трюках у спілкуванні людей. Базовано на книзі Петра Ліонова. Психологічні прийоми, приклади та методи захисту.">
   <meta name="keywords" content="маніпуляції, психологія спілкування, 100 трюків, переговори, захист від маніпуляцій, мова тіла, стратагеми, Петро Ліонов">
-  
-  <!-- Google Fonts: Oswald (display) + JetBrains Mono (body/UI) -->
+
+  <!-- Google Fonts: Bricolage Grotesque (weighted display) + IBM Plex Sans (technical body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
-<body>
+<body data-surface="travertine">
 
-  <!-- Top Navigation Bar per DESIGN.md -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <div class="brand-wrapper">
-        <a href="#hero" class="brand-link">
-          <span class="brand-title">
-            <span class="brand-full">100 ТРЮКІВ МАНІПУЛЯЦІЙ</span>
+  <!-- ====================================================================
+       PLINTH NAVIGATION (.plinth-nav)
+       ==================================================================== -->
+  <header class="plinth-nav" id="site-header">
+    <div class="container plinth-nav__inner">
+      <div class="plinth-nav__left">
+        <a href="#top" class="studio-brand">
+          <span class="studio-brand__name">
+            <span class="brand-full">100 ТРЮКІВ //</span>
             <span class="brand-short">100 ТРЮКІВ</span>
           </span>
-          <span class="brand-badge">САМОЗАХИСТ</span>
+          <span class="studio-brand__sub">Петро Ліонов · Психологічний самозахист</span>
         </a>
       </div>
 
-      <div class="header-actions">
-        <button id="btn-theme-toggle" class="btn btn-ghost btn-theme-toggle" title="Перемкнути кольорову тему" aria-label="Перемкнути кольорову тему">
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span class="btn-text-full" id="theme-label-full">ТЕМА: МІНЕРАЛ</span>
-          <span class="btn-text-short" id="theme-label-short">ТЕМА</span>
+      <nav aria-label="Основна навігація">
+        <ul class="plinth-nav__links">
+          <li><a href="#shelf" class="is-active">Шкала ваги</a></li>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#footer-materials">Матеріали</a></li>
+        </ul>
+      </nav>
+
+      <div class="plinth-nav__actions">
+        <a href="#light-deck" class="nav-light-pill" aria-live="polite" id="navLightBadge" title="Перейти до симулятора кута денного світла">
+          <span class="nav-light-dot" aria-hidden="true"></span>
+          <span>Світло: +35°</span>
+        </a>
+        <button type="button" id="btn-random-trainer" class="btn-weighted btn-weighted--terracotta btn-sm" title="Випадковий трюк для тренування">
+          <span class="btn-text-full">Тренування дня</span>
+          <span class="btn-text-short">Тренування</span>
         </button>
-        <button id="btn-random-trainer" class="btn btn-ghost" title="Випадковий трюк для тренування">
-          <span class="btn-text-full">ТРЕНУВАННЯ ДНЯ</span>
-          <span class="btn-text-short">ТРЕНУВАННЯ</span>
-        </button>
-        <a href="viewer.html?file=tricks_100.md" class="btn btn-ghost" title="Відкрити стилізований конспект Markdown">
-          <span class="btn-text-full">КОНСПЕКТ (.MD)</span>
-          <span class="btn-text-short">КОНСПЕКТ</span>
+        <a href="viewer.html?file=tricks_100.md" class="btn-stone btn-sm" title="Відкрити стилізований конспект Markdown">
+          <span class="btn-text-full">Конспект .MD</span>
+          <span class="btn-text-short">.MD</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main>
-    <!-- Hero Section with WebGL2 Shader Flow & Concentric Arc Linework -->
-    <section class="hero-section" id="hero">
-      <canvas id="hero-shader" class="hero-shader-bg" aria-hidden="true"></canvas>
-      <!-- Faint concentric arc linework per DESIGN.md -->
-      <div class="hero-linework-bg" aria-hidden="true">
-        <svg viewBox="0 0 1440 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-          <circle cx="720" cy="180" r="160" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-          <circle cx="720" cy="180" r="280" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
-          <circle cx="720" cy="180" r="420" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6" stroke-opacity="0.5"/>
-          <circle cx="720" cy="180" r="580" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/>
-          <circle cx="720" cy="180" r="760" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8" stroke-opacity="0.2"/>
-          <line x1="720" y1="0" x2="720" y2="700" stroke="currentColor" stroke-width="1" stroke-opacity="0.2"/>
-          <line x1="0" y1="180" x2="1440" y2="180" stroke="currentColor" stroke-width="1" stroke-opacity="0.2"/>
-        </svg>
-      </div>
+  <main id="top">
 
-      <div class="container hero-content">
-        <div class="hero-tag-wrap">
-          <span class="ghost-pill-static">EDITORIAL CATALOGUE · PETRO LIONOV</span>
-        </div>
-        <h1 class="hero-title">
-          100 трюків у спілкуванні, якими маніпулюють людьми
-        </h1>
-        <p class="hero-subtitle">
-          Повний каталог маніпулятивних технік, прихованих пасток, мови тіла та словесних ударів за мотивами праці Петра Ліонова. Розпізнавання нападу та інструменти знешкодження токсичного пресингу у роботі й житті.
-        </p>
+    <!-- ====================================================================
+         HERO STAGE + LIVE LIGHT ANGLE SIMULATOR
+         ==================================================================== -->
+    <section class="hero-stage" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-manifesto">
+          <div class="hero-eyebrow mono-meta">
+            <span class="hero-eyebrow__bar" aria-hidden="true"></span>
+            Енциклопедія самозахисту · Петро Ліонов
+          </div>
 
-        <!-- Stats Grid (Austere Hairline Cells) -->
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-number" id="stat-total">100</div>
-            <div class="stat-label">Трюків у каталозі</div>
+          <h1 id="hero-title">100 трюків, якими<br>маніпулюють<br>людьми.</h1>
+
+          <p class="lead-copy">
+            Повний каталог маніпулятивних технік, прихованих пасток, мови тіла та словесних ударів за мотивами праці Петра Ліонова.
+            Опануйте психологічну опору: розпізнавайте тиск у перші секунди та знешкоджуйте токсичний пресинг у роботі й житті.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn-weighted btn-weighted--terracotta">Оглянути каталог 100 трюків ↓</a>
+            <button type="button" id="btn-hero-trainer" class="btn-stone">Тренування дня</button>
+            <a href="viewer.html?file=tricks_100.md" class="btn-oak">Конспект (.MD)</a>
           </div>
-          <div class="stat-box">
-            <div class="stat-number" id="stat-categories">10</div>
-            <div class="stat-label">Тематичних категорій</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-number" id="stat-favorites">0</div>
-            <div class="stat-label">Збережено у вибране</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-number">100%</div>
-            <div class="stat-label">Практичний захист</div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric__val" id="stat-total">100</div>
+              <div class="hero-metric__label">Трюків у каталозі</div>
+            </div>
+            <div>
+              <div class="hero-metric__val" id="stat-categories">10</div>
+              <div class="hero-metric__label">Тематичних категорій</div>
+            </div>
+            <div>
+              <div class="hero-metric__val" id="stat-favorites">0</div>
+              <div class="hero-metric__label">Збережено у вибране</div>
+            </div>
+            <div>
+              <div class="hero-metric__val">100%</div>
+              <div class="hero-metric__label">Практичний захист</div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Hairline Section Divider -->
-    <div class="container">
-      <hr class="hairline-divider">
-    </div>
+        <!-- LIVE LIGHT ANGLE SIMULATOR -->
+        <aside class="grounded-block light-deck" id="light-deck" aria-label="Симулятор кута денного світла">
+          <div class="light-deck__head">
+            <div>
+              <div class="mono-meta">Gravitational Pull · Світло</div>
+              <h3>Кут денного світла</h3>
+            </div>
+            <div class="light-deck__angle-readout" id="angleReadout">+35°</div>
+          </div>
 
-    <!-- Toolbar Section -->
-    <section class="toolbar-section" id="toolbar">
-      <div class="container toolbar-inner">
-        <!-- Search Row -->
-        <div class="search-row">
-          <div class="search-wrapper">
-            <input 
-              type="text" 
-              id="search-input" 
-              class="search-input" 
-              placeholder="ПОШУК: НАЗВА, ФРАЗА, ТЕГ (БЛЕФ, ПОГЛЯД, ПРОВИНА, СТРАХ)..."
-              autocomplete="off"
+          <div class="sun-arc-box">
+            <svg class="sun-arc-svg" viewBox="0 0 320 108" role="img" aria-label="Діаграма кута падіння світла та напрямку тіні">
+              <!-- Horizon / Shelf baseline -->
+              <line x1="16" y1="90" x2="304" y2="90" stroke="#1c1917" stroke-width="2.5" />
+              <!-- Semicircular sun trajectory -->
+              <path d="M 40 90 A 120 76 0 0 1 280 90" fill="none" stroke="#bfb6a7" stroke-width="1.5" stroke-dasharray="4 4" />
+              <!-- Dynamic cast shadow bar on shelf -->
+              <rect id="arcCastBar" x="160" y="90" width="46" height="6" rx="2" fill="rgba(28,25,23,0.22)" />
+              <!-- Light ray line -->
+              <line id="arcRay" x1="94" y1="28" x2="160" y2="76" stroke="#9a4a2e" stroke-width="1.5" stroke-dasharray="3 3" />
+              <!-- Grounded stone monolith in center -->
+              <rect x="142" y="54" width="36" height="36" rx="2" fill="#f4efe6" stroke="#1c1917" stroke-width="2" />
+              <line x1="142" y1="90" x2="178" y2="90" stroke="#1c1917" stroke-width="4" />
+              <!-- Sun point -->
+              <circle id="arcSunDot" cx="94" cy="28" r="8" fill="#9a4a2e" stroke="#1c1917" stroke-width="2" />
+              <circle id="arcSunHalo" cx="94" cy="28" r="14" fill="none" stroke="rgba(154,74,46,0.35)" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div class="slider-control">
+            <label for="lightAngleSlider" class="mono-meta">Пересуньте світло — усі тіні карток синхронно змістяться</label>
+            <input
+              id="lightAngleSlider"
+              class="stone-range"
+              type="range"
+              min="-60"
+              max="60"
+              step="1"
+              value="35"
+              aria-label="Кут денного світла у градусах від мінус 60 до плюс 60"
             >
-            <button id="search-clear" class="search-clear" title="Очистити пошук" aria-label="Очистити пошук">✕</button>
-          </div>
-        </div>
-
-        <!-- Category Chips (Ghost Pills) -->
-        <div class="categories-scroll" id="categories-container">
-          <button class="category-chip active" data-category="all">ВСІ (100)</button>
-          <button class="category-chip" data-category="Невербаліка і влада">НЕВЕРБАЛІКА</button>
-          <button class="category-chip" data-category="Страх і тиск">СТРАХ І ТИСК</button>
-          <button class="category-chip" data-category="Провина та мораль">ПРОВИНА ТА МОРАЛЬ</button>
-          <button class="category-chip" data-category="Атака на компетентність">КОМПЕТЕНТНІСТЬ</button>
-          <button class="category-chip" data-category="Статусний тиск">СТАТУСНИЙ ТИСК</button>
-          <button class="category-chip" data-category="Випробування нервів">ВИПРОБУВАННЯ НЕРВІВ</button>
-          <button class="category-chip" data-category="Ілюзія успіху">ІЛЮЗІЯ УСПІХУ</button>
-          <button class="category-chip" data-category="Маніпуляція увагою">МАНІПУЛЯЦІЯ УВАГОЮ</button>
-          <button class="category-chip" data-category="Чорне красномовство">ЧОРНЕ КРАСНОМОВСТВО</button>
-          <button class="category-chip" data-category="Трансакції та стратагеми">СТРАТАГЕМИ</button>
-        </div>
-
-        <!-- Secondary Filters Row -->
-        <div class="filter-meta-row">
-          <div class="danger-pills">
-            <span class="filter-label">РІВЕНЬ:</span>
-            <button class="danger-pill active" data-level="all">УСІ</button>
-            <button class="danger-pill" data-level="Легкий">ЛЕГКИЙ</button>
-            <button class="danger-pill" data-level="Середній">СЕРЕДНІЙ</button>
-            <button class="danger-pill" data-level="Високий">ВИСОКИЙ</button>
-            <button class="danger-pill" data-level="Критичний">КРИТИЧНИЙ</button>
+            <div class="slider-labels">
+              <span>-60° (Праворуч)</span>
+              <span>0° (Зеніт)</span>
+              <span>+60° (Ліворуч)</span>
+            </div>
           </div>
 
-          <div class="filter-right-group">
-            <button id="toggle-favorites-btn" class="btn-ghost-pill">
-              <span>★ ТІЛЬКИ ВИБРАНІ</span>
+          <div class="light-presets" role="group" aria-label="Швидкі пресети освітлення">
+            <button type="button" class="preset-chip" data-angle="-48">Ранок -48°</button>
+            <button type="button" class="preset-chip is-active" data-angle="35">Вікно +35°</button>
+            <button type="button" class="preset-chip" data-angle="0">Зеніт 0°</button>
+            <button type="button" class="preset-chip" data-angle="56">Захід +56°</button>
+          </div>
+
+          <div class="light-telemetry" aria-live="polite">
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__k">--light-x</span>
+              <span class="telemetry-cell__v" id="telLightX">+11px</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__k">--light-y</span>
+              <span class="telemetry-cell__v" id="telLightY">18px</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__k">Контакт X</span>
+              <span class="telemetry-cell__v">0px · ФІКС</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SURFACE MATERIAL SWITCHER LEDGE -->
+      <div class="surface-bar">
+        <div class="container surface-bar__inner">
+          <div class="surface-bar__title">
+            <span class="mono-meta">Опорна поверхня:</span>
+            <strong id="surfaceLabel">Римський травертин (#eae3d7)</strong>
+          </div>
+          <div class="surface-switcher" role="group" aria-label="Вибір матеріалу опорної поверхні">
+            <button type="button" class="surface-btn" data-surface-target="travertine" aria-pressed="true">
+              <span class="surface-swatch-dot" style="background:#eae3d7"></span>
+              Травертин
             </button>
-            <div id="results-count" class="results-count">ПОКАЗАНО 100 ІЗ 100</div>
+            <button type="button" class="surface-btn" data-surface-target="concrete" aria-pressed="false">
+              <span class="surface-swatch-dot" style="background:#dad6ce"></span>
+              Пильний бетон
+            </button>
+            <button type="button" class="surface-btn" data-surface-target="oak" aria-pressed="false">
+              <span class="surface-swatch-dot" style="background:#e2d5c1"></span>
+              Сирий дуб
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cards Grid -->
-    <section class="container catalog-container">
-      <div id="tricks-grid" class="tricks-grid">
-        <!-- Rendered dynamically by app.js -->
+    <!-- ====================================================================
+         SECTION 01: ARCHITECTURAL THREAT-WEIGHT SHELF
+         Four sculptural mass blocks standing on one baseline (align-items: end)
+         Click any level monolith to filter the catalog immediately!
+         ==================================================================== -->
+    <section id="shelf" class="podium-section shelf-section" aria-labelledby="shelf-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-header__kicker">
+              <span class="section-header__index">01</span>
+              <span class="mono-meta">Шкала тиску · Швидкий фільтр за вагою загрози</span>
+            </div>
+            <h2 id="shelf-title">Полиця рівнів небезпеки</h2>
+          </div>
+          <p class="section-header__note">
+            Чим вищий рівень маніпуляції, тим масивніший моноліт на опорній полиці.
+            Натисніть на будь-який блок, щоб відфільтрувати каталог за рівнем тиску.
+          </p>
+        </div>
+
+        <div class="shelf-stage">
+          <div class="shelf-backdrop">
+            <div class="shelf-grid" role="group" aria-label="Фільтр рівнів небезпеки на полиці">
+
+              <!-- LEVEL 1: Легкий -->
+              <button type="button" class="shelf-object" data-shelf-level="Легкий" aria-pressed="false">
+                <span class="shelf-object__tag">Легкий · <span id="shelf-count-light">0</span></span>
+                <div class="shelf-object__figure">
+                  <span class="cast-ellipse" aria-hidden="true"></span>
+                  <span class="contact-ellipse" aria-hidden="true"></span>
+                  <svg class="shelf-object__svg" viewBox="0 0 200 105" aria-hidden="true">
+                    <rect x="28" y="45" width="144" height="60" rx="3" fill="#4e5d4e" stroke="#1c1917" stroke-width="2" />
+                    <rect x="30" y="47" width="140" height="4" fill="rgba(255,250,242,0.3)" />
+                    <rect x="30" y="96" width="140" height="7" fill="#3a463a" />
+                    <line x1="48" y1="73" x2="112" y2="73" stroke="rgba(244,239,230,0.4)" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </button>
+
+              <!-- LEVEL 2: Середній -->
+              <button type="button" class="shelf-object" data-shelf-level="Середній" aria-pressed="false">
+                <span class="shelf-object__tag">Середній · <span id="shelf-count-medium">0</span></span>
+                <div class="shelf-object__figure">
+                  <span class="cast-ellipse" aria-hidden="true"></span>
+                  <span class="contact-ellipse" aria-hidden="true"></span>
+                  <svg class="shelf-object__svg" viewBox="0 0 200 142" aria-hidden="true">
+                    <!-- Bottom oak beam -->
+                    <rect x="22" y="84" width="156" height="58" rx="3" fill="#9c7853" stroke="#1c1917" stroke-width="2" />
+                    <rect x="24" y="86" width="152" height="4" fill="rgba(255,250,242,0.35)" />
+                    <rect x="24" y="133" width="152" height="7" fill="#7b5b3b" />
+                    <!-- Crevice -->
+                    <rect x="44" y="81" width="112" height="4" fill="rgba(28,25,23,0.35)" />
+                    <!-- Upper limestone slab -->
+                    <rect x="46" y="34" width="108" height="48" rx="3" fill="#f4efe6" stroke="#1c1917" stroke-width="2" />
+                    <rect x="48" y="36" width="104" height="4" fill="rgba(255,250,242,0.85)" />
+                    <rect x="48" y="75" width="104" height="5" fill="#c9c0b0" />
+                  </svg>
+                </div>
+              </button>
+
+              <!-- LEVEL 3: Високий -->
+              <button type="button" class="shelf-object" data-shelf-level="Високий" aria-pressed="false">
+                <span class="shelf-object__tag">Високий · <span id="shelf-count-high">0</span></span>
+                <div class="shelf-object__figure">
+                  <span class="cast-ellipse" aria-hidden="true"></span>
+                  <span class="contact-ellipse" aria-hidden="true"></span>
+                  <svg class="shelf-object__svg" viewBox="0 0 200 182" aria-hidden="true">
+                    <!-- Base travertine block -->
+                    <rect x="24" y="122" width="152" height="60" rx="3" fill="#e5dccd" stroke="#1c1917" stroke-width="2" />
+                    <rect x="26" y="124" width="148" height="4" fill="rgba(255,250,242,0.75)" />
+                    <rect x="26" y="173" width="148" height="7" fill="#c9c0b0" />
+                    <rect x="36" y="119" width="124" height="4" fill="rgba(28,25,23,0.34)" />
+                    <!-- Middle plinth -->
+                    <rect x="38" y="70" width="120" height="50" rx="3" fill="#f4efe6" stroke="#1c1917" stroke-width="2" />
+                    <rect x="40" y="72" width="116" height="4" fill="rgba(255,250,242,0.85)" />
+                    <rect x="40" y="113" width="116" height="5" fill="#d3cab9" />
+                    <rect x="54" y="67" width="88" height="4" fill="rgba(28,25,23,0.34)" />
+                    <!-- Top terracotta counterweight -->
+                    <rect x="56" y="24" width="84" height="44" rx="3" fill="#9a4a2e" stroke="#1c1917" stroke-width="2" />
+                    <rect x="58" y="26" width="80" height="4" fill="rgba(255,250,242,0.32)" />
+                    <rect x="58" y="61" width="80" height="5" fill="#77361f" />
+                  </svg>
+                </div>
+              </button>
+
+              <!-- LEVEL 4: Критичний -->
+              <button type="button" class="shelf-object" data-shelf-level="Критичний" aria-pressed="false">
+                <span class="shelf-object__tag">Критичний · <span id="shelf-count-critical">0</span></span>
+                <div class="shelf-object__figure">
+                  <span class="cast-ellipse" aria-hidden="true"></span>
+                  <span class="contact-ellipse" aria-hidden="true"></span>
+                  <svg class="shelf-object__svg" viewBox="0 0 200 212" aria-hidden="true">
+                    <!-- Heavy umber basalt base -->
+                    <rect x="20" y="148" width="160" height="64" rx="3" fill="#1c1917" stroke="#1c1917" stroke-width="2" />
+                    <rect x="22" y="150" width="156" height="3" fill="rgba(255,250,242,0.2)" />
+                    <rect x="22" y="204" width="156" height="6" fill="#0d0b0a" />
+                    <!-- Terracotta tension seam -->
+                    <rect x="34" y="144" width="132" height="4" fill="#9a4a2e" />
+                    <!-- Middle basalt block -->
+                    <rect x="36" y="88" width="128" height="56" rx="3" fill="#3a3632" stroke="#1c1917" stroke-width="2" />
+                    <rect x="38" y="90" width="124" height="3" fill="rgba(255,250,242,0.2)" />
+                    <rect x="52" y="84" width="96" height="4" fill="rgba(28,25,23,0.45)" />
+                    <!-- Top monolith cap -->
+                    <rect x="54" y="26" width="92" height="58" rx="3" fill="#9a4a2e" stroke="#1c1917" stroke-width="2" />
+                    <rect x="56" y="28" width="88" height="4" fill="rgba(255,250,242,0.3)" />
+                    <rect x="56" y="76" width="88" height="6" fill="#6c301c" />
+                  </svg>
+                </div>
+              </button>
+
+            </div>
+          </div>
+
+          <div class="shelf-ledge">
+            <div class="shelf-ledge__ruler">
+              <span>ОПОРНА ПЛОЩИНА 0.00 ММ</span>
+              <span id="shelf-active-status">АКТИВНИЙ ФІЛЬТР: УСІ РІВНІ (100)</span>
+              <span>КОНТАКТНА ТІНЬ ЗАФІКСОВАНА</span>
+            </div>
+          </div>
+        </div>
       </div>
-      
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02: CATALOG TOOLBAR & 100 TRICKS GRID
+         ==================================================================== -->
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-header__kicker">
+              <span class="section-header__index">02</span>
+              <span class="mono-meta">Повний індекс маніпуляцій · Пошук та захист</span>
+            </div>
+            <h2 id="catalog-title">Каталог 100 трюків</h2>
+          </div>
+          <div class="section-header__note">
+            <span id="results-count" class="results-count">ПОКАЗАНО 100 ІЗ 100</span>
+          </div>
+        </div>
+
+        <!-- Toolbar Plinth -->
+        <div class="grounded-block toolbar-slab" id="toolbar">
+          <!-- Search & Layout Switcher Row -->
+          <div class="search-row">
+            <div class="search-wrapper">
+              <label for="search-input" class="sr-only">Пошук за назвою, фразою або тегом</label>
+              <input
+                type="text"
+                id="search-input"
+                class="stone-input"
+                placeholder="Пошук: назва, фраза, тег (блеф, погляд, провина, страх, #42)..."
+                autocomplete="off"
+              >
+              <button type="button" id="search-clear" class="search-clear" title="Очистити пошук" aria-label="Очистити пошук">✕</button>
+            </div>
+
+            <div class="mode-toggle" role="group" aria-label="Режим відображення каталогу">
+              <button type="button" class="mode-toggle__btn is-active" data-grid-mode="shelf">Плити (сітка)</button>
+              <button type="button" class="mode-toggle__btn" data-grid-mode="stack">Штабель</button>
+            </div>
+          </div>
+
+          <!-- Category Chips -->
+          <div class="categories-scroll" id="categories-container" role="group" aria-label="Фільтр за категоріями">
+            <button type="button" class="category-chip active" data-category="all">ВСІ (100)</button>
+            <button type="button" class="category-chip" data-category="Невербаліка і влада">НЕВЕРБАЛІКА</button>
+            <button type="button" class="category-chip" data-category="Страх і тиск">СТРАХ І ТИСК</button>
+            <button type="button" class="category-chip" data-category="Провина та мораль">ПРОВИНА ТА МОРАЛЬ</button>
+            <button type="button" class="category-chip" data-category="Атака на компетентність">КОМПЕТЕНТНІСТЬ</button>
+            <button type="button" class="category-chip" data-category="Статусний тиск">СТАТУСНИЙ ТИСК</button>
+            <button type="button" class="category-chip" data-category="Випробування нервів">ВИПРОБУВАННЯ НЕРВІВ</button>
+            <button type="button" class="category-chip" data-category="Ілюзія успіху">ІЛЮЗІЯ УСПІХУ</button>
+            <button type="button" class="category-chip" data-category="Маніпуляція увагою">МАНІПУЛЯЦІЯ УВАГОЮ</button>
+            <button type="button" class="category-chip" data-category="Чорне красномовство">ЧОРНЕ КРАСНОМОВСТВО</button>
+            <button type="button" class="category-chip" data-category="Трансакції та стратагеми">СТРАТАГЕМИ</button>
+          </div>
+
+          <!-- Secondary Filters Row -->
+          <div class="filter-meta-row">
+            <div class="danger-pills" role="group" aria-label="Фільтр за рівнем небезпеки">
+              <span class="filter-label">Рівень:</span>
+              <button type="button" class="danger-pill active" data-level="all">Усі</button>
+              <button type="button" class="danger-pill" data-level="Легкий">Легкий</button>
+              <button type="button" class="danger-pill" data-level="Середній">Середній</button>
+              <button type="button" class="danger-pill" data-level="Високий">Високий</button>
+              <button type="button" class="danger-pill" data-level="Критичний">Критичний</button>
+            </div>
+
+            <div class="filter-right-group">
+              <button type="button" id="toggle-favorites-btn" class="btn-fav-filter">
+                ★ Тільки вибрані
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="tricks-grid" class="tricks-grid" data-layout="shelf">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+
       <!-- Back to top button -->
-      <button id="btn-back-to-top" class="back-to-top-btn" title="Повернутися нагору" aria-label="Повернутися нагору">
+      <button type="button" id="btn-back-to-top" class="back-to-top-btn" title="Повернутися нагору" aria-label="Повернутися нагору">
         ↑
       </button>
     </section>
   </main>
 
-  <!-- Hairline Section Divider -->
-  <div class="container footer-divider-wrap">
-    <hr class="hairline-divider">
-  </div>
-
-  <!-- Detail Modal -->
+  <!-- ====================================================================
+       DETAIL MODAL
+       ==================================================================== -->
   <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-container">
-      <button id="modal-close-btn" class="modal-close-btn" title="Закрити вікно" aria-label="Закрити вікно">✕</button>
+      <button type="button" id="modal-close-btn" class="modal-close-btn" title="Закрити вікно" aria-label="Закрити вікно">✕</button>
 
       <div class="modal-header">
         <div class="modal-meta">
-          <span id="modal-number" class="ghost-pill-static">#1</span>
-          <span id="modal-level" class="ghost-pill-static">СЕРЕДНІЙ</span>
-          <span id="modal-category" class="ghost-pill-static">КАТЕГОРІЯ</span>
+          <span id="modal-number" class="card-number">#1</span>
+          <span id="modal-level" class="card-level-badge level-badge-warning">Середній</span>
+          <span id="modal-category" class="slab-pill">Категорія</span>
         </div>
         <h2 id="modal-title" class="modal-title">Назва трюку</h2>
       </div>
 
       <div class="modal-section">
-        <h3 class="modal-section-title">СУТЬ МАНІПУЛЯЦІЇ ТА МЕХАНІЗМ ДІЇ</h3>
+        <h3 class="modal-section-title">Суть маніпуляції та механізм дії</h3>
         <p id="modal-description" class="modal-text">Опис маніпуляції...</p>
       </div>
 
       <div class="modal-section">
-        <h3 class="modal-section-title">ЖИВИЙ ПРИКЛАД У СПІЛКУВАННІ</h3>
+        <h3 class="modal-section-title">Живий приклад у спілкуванні</h3>
         <div id="modal-example" class="modal-quote-box">Приклад фрази...</div>
       </div>
 
       <div class="modal-section">
-        <h3 class="modal-section-title">ЯК ЗНЕШКОДИТИ ТА ЗАХИСТИТИСЯ (КОНТРАТАКА)</h3>
+        <h3 class="modal-section-title">Як знешкодити та захиститися (контратака)</h3>
         <div id="modal-defense" class="modal-defense-box">Інструкція захисту...</div>
       </div>
 
       <div class="modal-actions">
-        <button id="modal-fav-toggle" class="btn btn-ghost">
-          ☆ ДОДАТИ ДО ВИБРАНОГО
+        <button type="button" id="modal-copy-btn" class="btn-weighted btn-weighted--terracotta">
+          Копіювати фразу захисту
         </button>
-        <button id="modal-copy-btn" class="btn btn-ghost">
-          КОПІЮВАТИ ФРАЗУ ЗАХИСТУ
+        <button type="button" id="modal-fav-toggle" class="btn-stone">
+          ☆ Додати до вибраного
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Trainer Modal -->
+  <!-- ====================================================================
+       TRAINER MODAL
+       ==================================================================== -->
   <div id="trainer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="trainer-modal-title">
     <div class="modal-container">
-      <button id="trainer-close-btn" class="modal-close-btn" title="Закрити вікно" aria-label="Закрити вікно">✕</button>
+      <button type="button" id="trainer-close-btn" class="modal-close-btn" title="Закрити вікно" aria-label="Закрити вікно">✕</button>
 
       <div class="modal-header">
         <div class="modal-meta">
-          <span class="ghost-pill-static">ТРЕНАЖЕР МАНІПУЛЯЦІЙ</span>
-          <span id="trainer-category" class="ghost-pill-static">КАТЕГОРІЯ</span>
+          <span class="card-number">ТРЕНАЖЕР</span>
+          <span id="trainer-category" class="slab-pill">Категорія</span>
         </div>
         <h2 id="trainer-modal-title" class="modal-title">Як би ви відреагували на цю атаку?</h2>
       </div>
 
       <div class="modal-section">
-        <h3 class="modal-section-title">АТАКА МАНІПУЛЯТОРА</h3>
+        <h3 class="modal-section-title">Атака маніпулятора</h3>
         <div id="trainer-example" class="modal-quote-box">
           Завантаження...
         </div>
@@ -240,7 +481,7 @@
 
       <div class="modal-section">
         <p class="modal-text modal-hint">
-          Подумайте, який прийом тут використовується і як відповісти з позиції сили та спокою, перш ніж відкрити розбір.
+          Подумайте, який прийом тут використовується і як відповісти з позиції опори та спокою, перш ніж відкрити розбір.
         </p>
       </div>
 
@@ -253,54 +494,60 @@
       </div>
 
       <div class="modal-actions">
-        <button id="trainer-reveal-btn" class="btn btn-ghost">
-          ПОКАЗАТИ ПРАВИЛЬНУ ВІДПОВІДЬ
+        <button type="button" id="trainer-reveal-btn" class="btn-weighted btn-weighted--terracotta">
+          Показати правильну відповідь
         </button>
-        <button id="trainer-next-btn" class="btn btn-ghost">
-          НАСТУПНИЙ ВИПАДКОВИЙ ТРЮК
+        <button type="button" id="trainer-next-btn" class="btn-stone">
+          Наступний випадковий трюк
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Footer per DESIGN.md -->
-  <footer class="site-footer">
+  <!-- ====================================================================
+       FOOTER PLINTH (.footer-plinth)
+       ==================================================================== -->
+  <footer class="footer-plinth" id="footer-materials">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-title">100 ТРЮКІВ У СПІЛКУВАННІ</div>
+        <div>
+          <div class="footer-title">100 ТРЮКІВ У СПІЛКУВАННІ //</div>
           <p class="footer-desc">
-            Інтерактивна база знань з практичної психології, маніпуляцій та переговорних технік. Засновано на дослідженнях та книзі Петра Федоровича Ліонова «100 самых популярных трюков в общении».
+            Інтерактивна база знань з практичної психології, маніпуляцій та переговорних технік.
+            Засновано на дослідженнях та книзі Петра Федоровича Ліонова «100 самых популярных трюков в общении».
           </p>
         </div>
-        <div class="footer-col">
-          <h4 class="footer-col-title">МАТЕРІАЛИ</h4>
+        <div>
+          <h4 class="footer-col-title">Матеріали</h4>
           <ul class="footer-links">
-            <li><a href="viewer.html?file=base/100_samykh_populiarnykh_triukov_v_obshchienii.md">Повний текст книги (.md)</a></li>
             <li><a href="viewer.html?file=tricks_100.md">Каталог 100 трюків (.md)</a></li>
-            <li><a href="#hero">Початок каталогу</a></li>
+            <li><a href="viewer.html?file=base/100_samykh_populiarnykh_triukov_v_obshchienii.md">Повний текст книги (.md)</a></li>
+            <li><a href="#top">Початок сторінки</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4 class="footer-col-title">РОЗДІЛИ</h4>
+        <div>
+          <h4 class="footer-col-title">Розділи каталогу</h4>
           <ul class="footer-links">
-            <li><a href="#toolbar" onclick="filterByCategory('Невербаліка і влада')">Невербаліка та жести</a></li>
-            <li><a href="#toolbar" onclick="filterByCategory('Страх і тиск')">Маніпуляція страхом</a></li>
-            <li><a href="#toolbar" onclick="filterByCategory('Чорне красномовство')">Чорне красномовство</a></li>
-            <li><a href="#toolbar" onclick="filterByCategory('Трансакції та стратагеми')">Китайські стратагеми</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('Невербаліка і влада')">Невербаліка та жести</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('Страх і тиск')">Маніпуляція страхом</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('Чорне красномовство')">Чорне красномовство</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('Трансакції та стратагеми')">Китайські стратагеми</a></li>
           </ul>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <div>© 2026 100 Трюків Маніпуляцій · Minimal Collective Reference</div>
-        <div>Автентичний практичний самозахист від маніпуляцій.</div>
+        <div>© 2027 100 Трюків Маніпуляцій · Тема Gravitational Pull</div>
+        <a href="#top" class="btn-weighted btn-sm">До верхньої полиці ↑</a>
       </div>
     </div>
   </footer>
 
+  <!-- GROUNDED TOAST NOTIFICATION -->
+  <div class="grounded-toast" id="groundedToast" role="status" aria-live="polite"></div>
+
   <!-- Scripts -->
   <script src="data/tricks.js"></script>
-  <script src="hero-shader.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

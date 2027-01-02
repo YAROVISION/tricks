@@ -6,35 +6,36 @@
   <title>Конспект (.MD) | 100 Трюків Маніпуляцій</title>
   <meta name="description" content="Стилізований переглядач Markdown-конспекту та книги про 100 трюків маніпуляцій у спілкуванні.">
 
-  <!-- Google Fonts: Oswald (display) + JetBrains Mono (body/UI) -->
+  <!-- Google Fonts: Bricolage Grotesque + IBM Plex Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
-<body>
+<body data-surface="travertine">
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-wrapper">
-        <a href="index.html" class="brand-link">
-          <span class="brand-title">
-            <span class="brand-full">← ДО КАТАЛОГУ</span>
-            <span class="brand-short">← НАЗАД</span>
-          </span>
-          <span class="brand-badge">MD READER</span>
+  <!-- Plinth Navigation -->
+  <header class="plinth-nav">
+    <div class="container plinth-nav__inner">
+      <div class="plinth-nav__left">
+        <a href="index.html" class="back-link">
+          <span class="btn-text-full">← До каталогу</span>
+          <span class="btn-text-short">← Назад</span>
         </a>
+        <div class="studio-brand">
+          <span class="studio-brand__name">КОНСПЕКТ //</span>
+          <span class="studio-brand__sub">Markdown Reader · 100 Трюків</span>
+        </div>
       </div>
 
-      <div class="header-actions">
-        <button id="btn-theme-toggle" class="btn btn-ghost btn-theme-toggle" title="Перемкнути кольорову тему" aria-label="Перемкнути кольорову тему">
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span class="btn-text-full" id="theme-label-full">ТЕМА: МІНЕРАЛ</span>
-          <span class="btn-text-short" id="theme-label-short">ТЕМА</span>
+      <div class="plinth-nav__actions">
+        <button type="button" id="btn-light-cycle" class="nav-light-pill" title="Змінити кут денного світла" aria-label="Змінити кут денного світла">
+          <span class="nav-light-dot" aria-hidden="true"></span>
+          <span id="nav-light-text">Світло: +35°</span>
         </button>
-        <a id="btn-raw-md" href="tricks_100.md" target="_blank" class="btn btn-ghost" title="Відкрити вихідний Markdown файл">
+        <a id="btn-raw-md" href="tricks_100.md" target="_blank" class="btn-stone btn-sm" title="Відкрити вихідний Markdown файл">
           <span class="btn-text-full">RAW .MD</span>
           <span class="btn-text-short">RAW</span>
         </a>
@@ -42,22 +43,48 @@
     </div>
   </header>
 
+  <!-- Surface Material Bar -->
+  <div class="surface-bar">
+    <div class="container surface-bar__inner">
+      <div class="surface-bar__title">
+        <span class="mono-meta">Опорна поверхня:</span>
+        <strong id="surfaceLabel">Римський травертин (#eae3d7)</strong>
+      </div>
+      <div class="surface-switcher" role="group" aria-label="Вибір матеріалу опорної поверхні">
+        <button type="button" class="surface-btn" data-surface-target="travertine" aria-pressed="true">
+          <span class="surface-swatch-dot" style="background:#eae3d7"></span>
+          Травертин
+        </button>
+        <button type="button" class="surface-btn" data-surface-target="concrete" aria-pressed="false">
+          <span class="surface-swatch-dot" style="background:#dad6ce"></span>
+          Пильний бетон
+        </button>
+        <button type="button" class="surface-btn" data-surface-target="oak" aria-pressed="false">
+          <span class="surface-swatch-dot" style="background:#e2d5c1"></span>
+          Сирий дуб
+        </button>
+      </div>
+    </div>
+  </div>
+
   <main class="container md-viewer-layout">
     <aside class="md-toc-sidebar" aria-label="Зміст документа">
-      <div class="md-toc-box">
-        <div class="md-toc-title">ЗМІСТ</div>
+      <div class="grounded-block md-toc-box">
+        <div class="md-toc-title">Зміст документа</div>
         <nav id="md-toc" class="md-toc-list"></nav>
       </div>
     </aside>
 
-    <article id="md-content" class="md-article">
+    <article id="md-content" class="grounded-block md-article">
       <div class="md-loading">Завантаження конспекту...</div>
     </article>
 
-    <button id="btn-back-to-top" class="back-to-top-btn" title="Повернутися нагору" aria-label="Повернутися нагору">
+    <button type="button" id="btn-back-to-top" class="back-to-top-btn" title="Повернутися нагору" aria-label="Повернутися нагору">
       ↑
     </button>
   </main>
+
+  <div class="grounded-toast" id="groundedToast" role="status" aria-live="polite"></div>
 
   <script src="data/tricks.js"></script>
   <script src="viewer.js"></script>

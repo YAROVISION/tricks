@@ -1,5 +1,6 @@
 /**
  * Styled Markdown Viewer for tricks_100.md and book markdown files
+ * Synchronized with Gravitational Pull material surfaces & daylight angle
  */
 (function () {
   'use strict';
@@ -9,17 +10,13 @@
     'base/100_samykh_populiarnykh_triukov_v_obshchienii.md'
   ]);
 
-  const THEMES = [
-    { id: 'mineral', label: 'МІНЕРАЛ' },
-    { id: 'abyssal', label: 'БЕЗОДНЯ' },
-    { id: 'cobalt', label: 'КОБАЛЬТ' },
-    { id: 'original', label: 'ОРИГІНАЛ' },
-    { id: 'tactical', label: 'ТАКТИК' },
-    { id: 'amber', label: 'БУРШТИН' },
-    { id: 'copper', label: 'МІДЬ' },
-    { id: 'ember', label: 'ЖАР' },
-    { id: 'forest', label: 'ЛІС' }
-  ];
+  const SURFACE_META = {
+    travertine: 'Римський травертин (#eae3d7)',
+    concrete: 'Пильний бетон (#dad6ce)',
+    oak: 'Сирий брашований дуб (#e2d5c1)'
+  };
+
+  const LIGHT_PRESETS = [-48, 35, 0, 56];
 
   const params = new URLSearchParams(window.location.search);
   const requested = params.get('file') || 'tricks_100.md';
@@ -28,42 +25,106 @@
   const contentEl = document.getElementById('md-content');
   const tocEl = document.getElementById('md-toc');
   const rawBtn = document.getElementById('btn-raw-md');
-  const themeBtn = document.getElementById('btn-theme-toggle');
-  const themeLabel = document.getElementById('theme-label-full');
+  const surfaceLabel = document.getElementById('surfaceLabel');
+  const surfaceBtns = document.querySelectorAll('.surface-btn');
+  const lightCycleBtn = document.getElementById('btn-light-cycle');
+  const navLightText = document.getElementById('nav-light-text');
   const backToTopBtn = document.getElementById('btn-back-to-top');
+  const toastEl = document.getElementById('groundedToast');
+
+  let toastTimer = null;
+  let currentLightAngle = 35;
 
   if (rawBtn) rawBtn.href = targetFile;
 
-  // --- Theme Sync ---
-  let themeIndex = 0;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 2400);
+  }
 
-  function applyTheme(index, save = true) {
-    themeIndex = index % THEMES.length;
-    const theme = THEMES[themeIndex];
-    document.documentElement.dataset.theme = theme.id;
-    if (themeLabel) themeLabel.textContent = `ТЕМА: ${theme.label}`;
+  // --- Surface Material Sync ---
+  function applySurface(surfaceId, save = true) {
+    if (!SURFACE_META[surfaceId]) return;
+    document.body.setAttribute('data-surface', surfaceId);
+    if (surfaceLabel) surfaceLabel.textContent = SURFACE_META[surfaceId];
+    surfaceBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.surfaceTarget === surfaceId));
+    });
     if (save) {
       try {
-        localStorage.setItem('manipulation_tricks_theme', theme.id);
-      } catch (e) {}
+        localStorage.setItem('manipulation_tricks_surface', surfaceId);
+      } catch (_) {}
+      showToast(`Опорна поверхня: ${SURFACE_META[surfaceId]}`);
     }
   }
 
   try {
-    const saved = localStorage.getItem('manipulation_tricks_theme');
-    const idx = THEMES.findIndex(t => t.id === saved);
-    applyTheme(idx >= 0 ? idx : 0, false);
-  } catch (e) {
-    applyTheme(0, false);
+    const savedSurface = localStorage.getItem('manipulation_tricks_surface');
+    applySurface(SURFACE_META[savedSurface] ? savedSurface : 'travertine', false);
+  } catch (_) {
+    applySurface('travertine', false);
   }
 
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => applyTheme((themeIndex + 1) % THEMES.length));
+  surfaceBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applySurface(btn.dataset.surfaceTarget, true));
+  });
+
+  // --- Daylight Angle Sync ---
+  function applyLightAngle(angleDeg, save = true) {
+    const clamped = Math.max(-60, Math.min(60, Math.round(Number(angleDeg))));
+    currentLightAngle = clamped;
+
+    const rad = (clamped * Math.PI) / 180;
+    const dir = Math.sin(rad);
+    const lightX = Math.round(dir * 20);
+    const lightY = Math.round(10 + Math.abs(dir) * 14);
+    const blur = Math.round(18 + Math.abs(dir) * 26);
+    const castSkew = Math.round(dir * 32);
+    const highlightX = dir >= 0 ? -1 : 1;
+
+    const root = document.documentElement;
+    root.style.setProperty('--light-angle', `${clamped}deg`);
+    root.style.setProperty('--light-dir', dir.toFixed(2));
+    root.style.setProperty('--light-x', `${lightX}px`);
+    root.style.setProperty('--light-y', `${lightY}px`);
+    root.style.setProperty('--shadow-blur', `${blur}px`);
+    root.style.setProperty('--cast-skew', `${castSkew}deg`);
+    root.style.setProperty('--highlight-x', `${highlightX}px`);
+
+    const label = `${clamped > 0 ? '+' : ''}${clamped}°`;
+    if (navLightText) navLightText.textContent = `Світло: ${label}`;
+
+    if (save) {
+      try {
+        localStorage.setItem('manipulation_tricks_light_angle', String(clamped));
+      } catch (_) {}
+      showToast(`Кут денного світла: ${label}`);
+    }
+  }
+
+  try {
+    const savedAngle = localStorage.getItem('manipulation_tricks_light_angle');
+    applyLightAngle(savedAngle !== null && !Number.isNaN(Number(savedAngle)) ? Number(savedAngle) : 35, false);
+  } catch (_) {
+    applyLightAngle(35, false);
+  }
+
+  if (lightCycleBtn) {
+    lightCycleBtn.addEventListener('click', () => {
+      const idx = LIGHT_PRESETS.indexOf(currentLightAngle);
+      const nextAngle = LIGHT_PRESETS[(idx + 1) % LIGHT_PRESETS.length];
+      applyLightAngle(nextAngle, true);
+    });
   }
 
   if (backToTopBtn) {
     window.addEventListener('scroll', () => {
-      backToTopBtn.classList.toggle('visible', window.scrollY > 350);
+      backToTopBtn.classList.toggle('visible', window.scrollY > 360);
     }, { passive: true });
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -82,13 +143,9 @@
 
   function formatInline(text) {
     let s = escapeHtml(text);
-    // Inline code
     s = s.replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>');
-    // Links [label](url)
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-    // Bold **text**
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    // Italic *text*
     s = s.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
     return s;
   }
@@ -110,14 +167,12 @@
         continue;
       }
 
-      // Horizontal rule
       if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
         out.push('<hr class="md-hr">');
         i++;
         continue;
       }
 
-      // Headings
       const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
       if (hMatch) {
         const level = hMatch[1].length;
@@ -131,7 +186,6 @@
         continue;
       }
 
-      // Blockquote
       if (trimmed.startsWith('>')) {
         const quoteLines = [];
         while (i < lines.length && lines[i].trim().startsWith('>')) {
@@ -142,29 +196,26 @@
         continue;
       }
 
-      // Unordered list
       if (/^[-*]\s+/.test(trimmed)) {
         const items = [];
         while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
           items.push(lines[i].trim().replace(/^[-*]\s+/, ''));
           i++;
         }
-        out.push(`<ul class="md-ul">${items.map(it => `<li>${formatInline(it)}</li>`).join('')}</ul>`);
+        out.push(`<ul class="md-ul">${items.map((it) => `<li>${formatInline(it)}</li>`).join('')}</ul>`);
         continue;
       }
 
-      // Ordered list
       if (/^\d+\.\s+/.test(trimmed)) {
         const items = [];
         while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
           items.push(lines[i].trim().replace(/^\d+\.\s+/, ''));
           i++;
         }
-        out.push(`<ol class="md-ol">${items.map(it => `<li>${formatInline(it)}</li>`).join('')}</ol>`);
+        out.push(`<ol class="md-ol">${items.map((it) => `<li>${formatInline(it)}</li>`).join('')}</ol>`);
         continue;
       }
 
-      // Paragraph
       const paraLines = [];
       while (
         i < lines.length &&
@@ -193,7 +244,7 @@
       '---'
     ];
     let lastCat = '';
-    TRICKS_DATA.forEach(t => {
+    TRICKS_DATA.forEach((t) => {
       if (t.category !== lastCat) {
         lastCat = t.category;
         parts.push(`## Категорія: ${lastCat}`);
@@ -214,7 +265,7 @@
     contentEl.innerHTML = html;
 
     if (toc.length > 0) {
-      tocEl.innerHTML = toc.map(item =>
+      tocEl.innerHTML = toc.map((item) =>
         `<a href="#${item.id}" class="md-toc-link">${escapeHtml(item.text)}</a>`
       ).join('');
     } else {
@@ -224,7 +275,7 @@
 
   // --- Load Markdown ---
   fetch(targetFile)
-    .then(res => {
+    .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.text();
     })
@@ -239,9 +290,9 @@
       }
       contentEl.innerHTML = `
         <div class="empty-state">
-          <h2 class="empty-title">НЕ ВДАЛОСЯ ЗАВАНТАЖИТИ ФАЙЛ</h2>
+          <h2 class="empty-title">Не вдалося завантажити файл</h2>
           <p class="empty-text">Відкрийте сайт через локальний сервер або перегляньте вихідний файл напряму.</p>
-          <a href="${escapeHtml(targetFile)}" class="btn btn-ghost">ВІДКРИТИ RAW .MD</a>
+          <a href="${escapeHtml(targetFile)}" class="btn-weighted btn-weighted--terracotta">Відкрити RAW .MD</a>
         </div>
       `;
     });
